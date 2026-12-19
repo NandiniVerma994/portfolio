@@ -29,7 +29,7 @@ function draw(a){
   }
 }
 let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches, angle=-.36
-const button=document.querySelector('button')
+const button=document.querySelector('figcaption button')
 function label(){
   button.textContent=playing?'Ⅱ':'▶'
   button.setAttribute('aria-label',playing?'Pause animation':'Play animation')

@@ -5,13 +5,46 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nandini Kumari — Software Engineer</title>
 <meta name="description" content="Nandini Kumari, founding engineer at DSekai Technologies in Bhubaneswar. Full-stack applications, machine learning and AI systems.">
-<link rel="stylesheet" href="style.css">
-<script defer src="art.js"></script>
+<script>
+(() => {
+  const root = document.documentElement
+  const system = matchMedia('(prefers-color-scheme: dark)')
+  let choice
+  try { choice = localStorage.getItem('theme') } catch {}
+  function applyTheme() {
+    const dark = choice ? choice === 'dark' : system.matches
+    root.dataset.theme = dark ? 'dark' : 'light'
+    const toggle = document.getElementById('theme')
+    if (toggle) {
+      toggle.title = dark ? 'Switch to light mode' : 'Switch to dark mode'
+      toggle.setAttribute('aria-label', toggle.title)
+    }
+  }
+  applyTheme()
+  system.addEventListener('change', applyTheme)
+  document.addEventListener('DOMContentLoaded', () => {
+    applyTheme()
+    document.getElementById('theme').onclick = () => {
+      choice = root.dataset.theme === 'dark' ? 'light' : 'dark'
+      applyTheme()
+      try { localStorage.setItem('theme', choice) } catch {}
+    }
+  })
+})()
+</script>
+<link rel="stylesheet" href="style.css?v=2">
+<script defer src="art.js?v=2"></script>
 </head>
 <body id="top">
 <header><a class="logo" href="#top" aria-label="Nandini Kumari home">NK.</a>
 <nav><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#about">About</a></nav>
-<a class="pill" href="#contact">Contact <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></header>
+<div class="controls">
+<button id="theme" type="button" aria-label="Switch theme">
+<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true">
+<path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
+<g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+</svg></button>
+<a class="pill" href="#contact">Contact <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></div></header>
 <main>
 <section class="hero">
 <div><small>● &nbsp; Software Engineer &nbsp; / &nbsp; Bhubaneswar, IN</small>
