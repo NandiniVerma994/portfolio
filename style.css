@@ -1,15 +1,7 @@
 :root{
   --paper:#031b35;
-  --ink:#08213b;
-  --muted:#435d71;
-  --line:#d8e4ea;
-  --panel:#eef6f9;
   --button:#04657f;
-  --accent:#04657f;
   --gradient:linear-gradient(151deg,#07223f 0%,#031b35 58%,#033647 100%);
-}
-html{background:#fff;color-scheme:light}
-html[data-theme="dark"]{
   color-scheme:dark;
   background:#06121f;
   --ink:#f2f8ff;
@@ -18,10 +10,6 @@ html[data-theme="dark"]{
   --panel:#0c2639;
   --accent:#78d9e4;
 }
-[data-theme="dark"] :is(.hero,footer){box-shadow:inset 0 0 0 1px var(--line)}
-.controls{display:flex;align-items:center;gap:12px}
-#theme{display:grid;place-items:center;width:46px;height:46px;border-radius:14px}
-[data-theme="dark"] .moon,[data-theme="light"] .sun{display:none}
 .hero,footer{
   --ink:#fff;
   --muted:#b1c5d6;
@@ -30,7 +18,7 @@ html[data-theme="dark"]{
   background:var(--gradient);
   border-radius:22px;
   padding-inline:5%;
-  box-shadow:0 18px 42px #08213b1a;
+  box-shadow:inset 0 0 0 1px var(--line);
 }
 body footer{margin-bottom:40px}
 #experience,.hero,body footer{border:0}
@@ -101,3 +89,9 @@ dd{padding-top:0;border:0}
 section:not(.hero),header{margin-inline:2%}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+@media (hover:hover) and (pointer:fine) and (forced-colors:none){
+  html{cursor:url("arrow.svg") 3 3,auto}
+  a,button,summary{cursor:url("hand.svg") 10 3,pointer}
+  h1,h2,h3,p,dt,dd{cursor:text}
+}
